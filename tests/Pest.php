@@ -96,11 +96,11 @@ function receiver(string $class = MTKGPS::class, ?Closure $setup = null, bool $b
 }
 
 /**
- * A loop on the select backend, the way IOPools builds one, whose mail lands in $mail. It stops after $seconds.
+ * A loop on the select backend, the way IOPools builds one, whose mail lands in $mail. runUntil() runs it.
  *
  * @param  list<object>  $mail
  */
-function testLoop(array &$mail, float $seconds = 0.2): EventLoop
+function testLoop(array &$mail): EventLoop
 {
     $registry = new ResourceRegistry;
     $handler = new class($mail) implements MailHandler
@@ -113,10 +113,25 @@ function testLoop(array &$mail, float $seconds = 0.2): EventLoop
         }
     };
 
-    $loop = new EventLoop($registry, new LoopWaiter($registry, new StreamSelectWaiterBackend, 1_000_000), new GuzzlePromiseEngine, $handler);
-    $loop->at($seconds, fn () => $loop->stop());
+    return new EventLoop($registry, new LoopWaiter($registry, new StreamSelectWaiterBackend, 1_000_000), new GuzzlePromiseEngine, $handler);
+}
 
-    return $loop;
+/**
+ * Runs $loop until $done holds, or $deadline_s has passed. A test waits on what it expects rather than on a moment, so
+ * a slow machine only takes longer; one that never gets there stops at the deadline and fails on what it expected.
+ *
+ * @param  Closure(): bool  $done
+ */
+function runUntil(EventLoop $loop, Closure $done, float $deadline_s = 5.0): void
+{
+    $deadline = hrtime(true) + $deadline_s * 1e9;
+    $loop->every(0.001, function () use ($loop, $done, $deadline): void {
+        if ($done() || hrtime(true) > $deadline) {
+            $loop->stop();
+        }
+    }, 'test.run-until');
+
+    $loop->run();
 }
 
 pest()->afterEach(function (): void {

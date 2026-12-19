@@ -4,7 +4,7 @@ title: Testing
 description: The suite on a scripted MediaTek receiver over a socket-pair port, fake fix pins and a real event loop, on the published 0.12 components; CI on Ubuntu and macOS.
 tags: [testing, pest, ci]
 status: draft
-generated: { by: claude-fable/5.2, at: 2026-12-19T17:30:00Z }
+generated: { by: claude-fable/5.2, at: 2026-12-19T19:30:00Z }
 sources:
   - id: pest
     resource: tests/Pest.php
@@ -27,6 +27,8 @@ No hardware. `tests/Support` holds:
 * The UART and digital connection drivers and factories the `uart()` factories resolve, recording what they opened.
 
 The sentences are tested on gpsd's and MediaTek's own printed examples, whose checksums check the framing independently.
+
+A test on the event loop runs it through `runUntil()` in `tests/Pest.php`: until what the test expects has happened, or a five-second deadline. No test stops a loop at a fixed moment and counts what arrived by then, and none bounds elapsed time from above: a slow machine only takes longer. A test that expects nothing to arrive waits on something else that did happen, such as the epochs the receiver sent.
 
 # Running it
 
