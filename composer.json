@@ -1,0 +1,74 @@
+{
+    "name": "dept-of-scrapyard-robotics/gps",
+    "description": "Read any NMEA 0183 GPS receiver over a serial port with scrapyard-io: checked sentences, typed fields, one fix per epoch, and MediaTek PMTK commands for MT3318, MT3329, MT3339 and MT3333 receivers.",
+    "type": "library",
+    "version": "0.12.0",
+    "keywords": [
+        "gps",
+        "gnss",
+        "nmea",
+        "mediatek",
+        "pmtk",
+        "uart",
+        "scrapyard-io"
+    ],
+    "license": "MIT",
+    "homepage": "https://dosr.projectsaturnstudios.com",
+    "authors": [
+        {
+            "name": "Angel Gonzalez",
+            "email": "angel@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": "~8.4.27||^8.5.12",
+        "gpio/contracts": "^0.12.0",
+        "gpio/integrated-circuits": "^0.12.0",
+        "gpio/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/contracts": "^0.12.0",
+        "venusian-voyager/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/vessel": "^0.12.0"
+    },
+    "require-dev": {
+        "gpio/digital": "^0.12.0",
+        "gpio/uart": "^0.12.0",
+        "pestphp/pest": "^5",
+        "venusian-voyager/config": "^0.12.0",
+        "venusian-voyager/io-pools": "^0.12.0"
+    },
+    "suggest": {
+        "gpio/uart": "^0.12.0 - the serial port the receiver talks on",
+        "gpio/digital": "^0.12.0 - the receiver's fix pin",
+        "venusian-voyager/io-pools": "^0.12.0 - the event loop attach() puts the receiver on",
+        "microscrap/scrapyard-linux": "^0.12.0 - the native driver: a tty and GPIO lines on Linux",
+        "microscrap/scrapyard-ftdi": "^0.12.0 - the ftdi driver: the UART and pins on an FT232H and its kin"
+    },
+    "autoload": {
+        "psr-4": {
+            "DeptOfScrapyardRobotics\\Sensors\\GPS\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DeptOfScrapyardRobotics\\Sensors\\GPS\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.12.x-dev"
+        },
+        "venusian": {
+            "providers": [
+                "DeptOfScrapyardRobotics\\Sensors\\GPS\\Providers\\GPSServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
